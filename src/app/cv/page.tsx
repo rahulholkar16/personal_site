@@ -15,7 +15,7 @@ import meImg from "@/../public/me.jpeg";
 export const metadata: Metadata = {
     title: `CV — ${SITE.name}`,
     description:
-        "Curriculum vitae for Rahul Pal — Full Stack AI Developer based in Noida, India.",
+        "Curriculum vitae for Rahul Pal — Full Stack Developer / AI Agent Developer based in Noida, India.",
     alternates: { canonical: `${SITE.url}/cv` },
     openGraph: {
         type: "profile",
@@ -72,12 +72,11 @@ export default function CvPage() {
                     </h1>
                     <p className="text-lg text-(--color-text-secondary) mb-2">
                         <span className="display-italic">
-                            Full Stack AI Developer
-                        </span>{" "}
-                        focused on building scalable, user-first products.
+                            Full Stack Developer / AI Agent Developer
+                        </span>
                     </p>
                     <p className="font-mono text-xs text-(--color-text-muted) mb-4">
-                        B.Tech CSE · Accurate Institute, Noida · 2023–2027
+                        B.Tech CSE · Accurate Institute of Management & Technology, Noida · 2023–Present
                     </p>
                     <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-xs text-(--color-text-muted) uppercase tracking-wider">
                         <a
@@ -127,20 +126,45 @@ export default function CvPage() {
                                     {experience.period}
                                 </span>
                             </div>
-                            <p className="text-sm font-medium text-(--color-text) mb-1">
+                            <p className="text-sm font-medium text-(--color-text) mb-2">
                                 {experience.company}
                             </p>
-                            <p className="text-sm text-(--color-text-secondary) leading-relaxed">
-                                {experience.description}
-                            </p>
+                            {experience.bullets && experience.bullets.length > 0 ? (
+                                <ul className="space-y-1 text-sm text-(--color-text-secondary) list-disc list-inside leading-relaxed">
+                                    {experience.bullets.map((bullet, idx) => (
+                                        <li key={idx}>{bullet}</li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <p className="text-sm text-(--color-text-secondary) leading-relaxed">
+                                    {experience.description}
+                                </p>
+                            )}
                         </div>
                     ))}
                 </div>
             </section>
 
+            {/* Technical Skills */}
+            <section className="mb-10">
+                <CvSection label="Technical Skills" number="02" />
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3">
+                    {CV_SKILLS.map((group) => (
+                        <div key={group.label} className="flex gap-3">
+                            <dt className="font-mono text-[10px] uppercase tracking-wider text-(--color-text-muted) shrink-0 w-32 pt-0.5">
+                                {group.label}
+                            </dt>
+                            <dd className="text-sm text-(--color-text-secondary)">
+                                {group.items.join(" · ")}
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+            </section>
+
             {/* Selected Projects */}
             <section className="mb-10">
-                <CvSection label="Selected Projects" number="02" />
+                <CvSection label="Projects" number="03" />
                 <div className="space-y-6">
                     {PROJECTS.map((project) => (
                         <div key={project.name} className="cv-block">
@@ -155,7 +179,7 @@ export default function CvPage() {
                                         </span>
                                     )}
                                     <a
-                                        href={project.url}
+                                        href={project.sourceUrl || project.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="font-mono text-[10px] uppercase tracking-wider text-(--color-accent) hover:opacity-70 transition-opacity"
@@ -166,32 +190,23 @@ export default function CvPage() {
                                     </a>
                                 </div>
                             </div>
-                            <p className="text-sm text-(--color-text-secondary) leading-relaxed mb-2">
-                                {project.description}
-                            </p>
+                            {project.bullets && project.bullets.length > 0 ? (
+                                <ul className="space-y-1 text-sm text-(--color-text-secondary) list-disc list-inside leading-relaxed mb-2">
+                                    {project.bullets.map((bullet, idx) => (
+                                        <li key={idx}>{bullet}</li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <p className="text-sm text-(--color-text-secondary) leading-relaxed mb-2">
+                                    {project.description}
+                                </p>
+                            )}
                             <p className="font-mono text-[10px] uppercase tracking-wider text-(--color-text-muted)">
                                 {project.tech.join(" · ")}
                             </p>
                         </div>
                     ))}
                 </div>
-            </section>
-
-            {/* Skills */}
-            <section className="mb-10">
-                <CvSection label="Technical Skills" number="03" />
-                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-3">
-                    {CV_SKILLS.map((group) => (
-                        <div key={group.label} className="flex gap-3">
-                            <dt className="font-mono text-[10px] uppercase tracking-wider text-(--color-text-muted) shrink-0 w-28 pt-0.5">
-                                {group.label}
-                            </dt>
-                            <dd className="text-sm text-(--color-text-secondary)">
-                                {group.items.join(" · ")}
-                            </dd>
-                        </div>
-                    ))}
-                </dl>
             </section>
 
             {/* Education */}
@@ -211,11 +226,6 @@ export default function CvPage() {
                             <p className="text-sm text-(--color-text-secondary)">
                                 {edu.institution} · {edu.location}
                             </p>
-                            {edu.gpa && (
-                                <p className="font-mono text-[10px] uppercase tracking-wider text-(--color-text-muted) mt-1">
-                                    {edu.gpa}
-                                </p>
-                            )}
                         </div>
                     ))}
                 </div>

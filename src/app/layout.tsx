@@ -55,16 +55,16 @@ export default function RootLayout({
           type="font/woff2"
           crossOrigin="anonymous"
         />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){var t=localStorage.getItem("theme")||"system";var d=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.classList.add("dark");})();`,
-          }}
-        />
       </head>
       <body
         suppressHydrationWarning
         className="bg-(--color-bg) text-(--color-text) transition-colors min-h-dvh flex flex-col antialiased"
       >
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var t=localStorage.getItem("theme")||"system";var d=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);if(d)document.documentElement.classList.add("dark");})();`,
+          }}
+        />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
