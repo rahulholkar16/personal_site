@@ -27,21 +27,24 @@ pipeline {
             }
         }
 
-        // stage ('AWS Configure') {
-        //     steps {
-        //         withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-credentials']]) {
-        //             sh 'aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID'
-        //             sh 'aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY'
-        //             sh 'aws configure set default.region ap-south-1'
-        //         }
-        //     }
-        // }
+        // AWS configuration using IAM role
+        stage ('Terraform Init') {
+            steps {
+                sh 'terraform init'
+            }
+        }
 
-        // stage ('Terraform Init') {
-        //     steps {
-        //         sh 'terraform init'
-        //     }
-        // }
+        stage ('Terraform Plan') {
+            steps {
+                sh 'terraform plan -out=tfplan'
+            }
+        }
+
+        stage ('Terraform Apply') {
+            steps {
+                sh 'terraform apply tfplan'
+            }
+        }
     }
 
     post {
