@@ -50,5 +50,10 @@ pipeline {
                  subject: "Build Failed in Jenkins: ${currentBuild.fullDisplayName}",
                  body: "Something is wrong with ${env.BUILD_URL}"
         }
+
+        success {
+            mail to: 'dev.rahul.code@gmail.com',
+                 subject: "Build Successful in Jenkins: ${currentBuild.fullDisplayName}",
+                 body: "Check the build details at ${env.BUILD_URL}"        
     }
 }
