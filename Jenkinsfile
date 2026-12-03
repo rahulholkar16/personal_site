@@ -54,6 +54,7 @@ pipeline {
         success {
             mail to: 'dev.rahul.code@gmail.com',
                  subject: "Build Successful in Jenkins: ${currentBuild.fullDisplayName}",
-                 body: "Check the build details at ${env.BUILD_URL}"        
+                 body: "Check the build details at ${env.BUILD_URL}"
+        }      
     }
 }
