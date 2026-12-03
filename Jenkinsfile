@@ -30,19 +30,25 @@ pipeline {
         // AWS configuration using IAM role
         stage ('Terraform Init') {
             steps {
-                sh 'terraform init'
+                dir ('infra') {
+                    sh 'terraform init'
+                }
             }
         }
 
         stage ('Terraform Plan') {
             steps {
-                sh 'terraform plan -out=tfplan'
+                dir ('infra') {
+                    sh 'terraform plan -out=tfplan'
+                }
             }
         }
 
         stage ('Terraform Apply') {
             steps {
-                sh 'terraform apply tfplan'
+                dir ('infra') {
+                    sh 'terraform apply tfplan'
+                }
             }
         }
     }
