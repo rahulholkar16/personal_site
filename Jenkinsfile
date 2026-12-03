@@ -39,7 +39,9 @@ pipeline {
         stage ('Terraform Plan') {
             steps {
                 dir ('infra') {
-                    sh 'terraform plan -out=tfplan'
+                    withCredentials([string(credentialsId: 'bucket_name', variable: 'BUCKET_NAME')]) {
+                        sh 'terraform plan -var="bucket_name=${BUCKET_NAME}" -out=tfplan'
+                    }
                 }
             }
         }
@@ -47,7 +49,9 @@ pipeline {
         stage ('Terraform Apply') {
             steps {
                 dir ('infra') {
-                    sh 'terraform apply tfplan'
+                    withCredentials([string(credentialsId: 'bucket_name', variable: 'BUCKET_NAME')]) {
+                        sh 'terraform apply tfplan'
+                    }
                 }
             }
         }
