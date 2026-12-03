@@ -13,4 +13,4 @@ RUN npm run build
 
 FROM scratch AS export
 
-COPY --from=build /app/out/ /
+COPY --from=builder /app/out/ /
