@@ -12,3 +12,8 @@ variable "bucket_name" {
 locals {
   origin_id = "S3-${aws_s3_bucket.portfolio_bucket.id}"
 }
+
+variable "remote_state_bucket_name" {
+  description = "The name of the S3 bucket for remote state storage."
+  type        = string
+}
