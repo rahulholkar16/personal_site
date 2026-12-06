@@ -11,6 +11,32 @@ pipeline {
             }
         }
 
+        stage ('Gitleaks Scan') {
+            steps {
+                sh 'gitleaks detect --source . --report=gitleaks-report.json -f json'
+            }
+        }
+
+        stage ('SonarQube Scan') {
+            steps {
+                script {
+                    def scannerHome = tool 'sonar-scanner'
+
+                    withSonarQubeEnv('SonarQube') {
+                        sh "${scannerHome}/bin/sonar-scanner"
+                    }
+                }
+            }
+        }
+
+        stage('SonarQube Quality Gate') {
+            steps {
+                timeout(time: 10, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+
         stage ('Build Docker Image') {
             steps {
                 sh '''
