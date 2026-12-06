@@ -47,3 +47,6 @@ terraform.tfvars.json
 .terraform.lock.hcl
 out/
 .terraform/
+
+remote-backend/
+backend.hcl

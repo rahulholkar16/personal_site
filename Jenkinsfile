@@ -31,7 +31,9 @@ pipeline {
         stage ('Terraform Init') {
             steps {
                 dir ('infra') {
-                    sh 'terraform init'
+                    withCredentials([file(credentialsId: 'terraform-backend-config', variable: 'TF_BACKEND_CONFIG')]) {
+                        sh 'terraform init -input=false -backend-config=$TF_BACKEND_CONFIG'
+                    }
                 }
             }
         }
