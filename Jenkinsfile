@@ -11,19 +11,23 @@ pipeline {
             }
         }
 
-        stage ('Gitleaks Scan') {
-            steps {
-                sh 'gitleaks detect --source . --report=gitleaks-report.json -f json'
-            }
-        }
+        stage ('Security Scans') {
+            parallel {
+                stage ('Gitleaks Scan') {
+                    steps {
+                        sh 'gitleaks detect --source . --report-path=gitleaks-report.json --report-format=json'
+                    }
+                }
 
-        stage ('SonarQube Scan') {
-            steps {
-                script {
-                    def scannerHome = tool 'sonar-scanner'
+                stage ('SonarQube Scan') {
+                    steps {
+                        script {
+                            def scannerHome = tool 'sonar-scanner'
 
-                    withSonarQubeEnv('SonarQube') {
-                        sh "${scannerHome}/bin/sonar-scanner"
+                            withSonarQubeEnv('SonarQube') {
+                                sh "${scannerHome}/bin/sonar-scanner"
+                            }
+                        }
                     }
                 }
             }
