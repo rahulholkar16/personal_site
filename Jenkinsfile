@@ -30,6 +30,12 @@ pipeline {
                         }
                     }
                 }
+
+                stage ('Trivy Scan') {
+                    steps {
+                        sh 'trivy fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --skip-dirs out --skip-dirs infra/.terraform --format json --output trivy-report.json .'
+                    }
+                }
             }
         }
 
@@ -47,6 +53,12 @@ pipeline {
                     rm -rf ./out
                     docker build --target export --output type=local,dest=./out .
                 '''
+            }
+        }
+
+        stage ('Trivy Docker Image Scan') {
+            steps {
+                sh 'trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --format json --output trivy-image-report.json personal_site:latest'
             }
         }
 
