@@ -113,6 +113,12 @@ pipeline {
             mail to: 'dev.rahul.code@gmail.com',
                  subject: "Build Successful in Jenkins: ${currentBuild.fullDisplayName}",
                  body: "Check the build details at ${env.BUILD_URL}"
-        }      
+        }  
+
+        always {
+            archiveArtifacts artifacts: 'gitleaks-report.json, trivy-report.json, trivy-image-report.json', allowEmptyArchive: true
+            sh 'trivy clean --scan-cache'
+            sh 'docker builder prune -f --filter "until=24h"'
+        }    
     }
 }
