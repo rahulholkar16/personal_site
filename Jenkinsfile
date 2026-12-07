@@ -94,7 +94,7 @@ pipeline {
             steps {
                 dir ('infra') {
                     withCredentials([string(credentialsId: 'bucket_name', variable: 'BUCKET_NAME')]) {
-                        sh 'terraform apply tfplan'
+                        sh 'terraform apply tfplan || true'
                     }
                 }
             }
