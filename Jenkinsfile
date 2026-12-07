@@ -52,6 +52,7 @@ pipeline {
                 sh '''
                     rm -rf ./out
                     docker build --target export --output type=local,dest=./out .
+                    docker buildx build --target builder --load -t personal_site:latest .
                 '''
             }
         }
