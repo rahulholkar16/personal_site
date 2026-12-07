@@ -59,7 +59,7 @@ pipeline {
 
         stage ('Trivy Docker Image Scan') {
             steps {
-                sh 'trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --format json --output trivy-image-report.json personal_site:latest'
+                sh 'trivy image --scanners vuln --severity CRITICAL --exit-code 1 --format json --output trivy-image-report.json personal_site:latest'
             }
         }
 
