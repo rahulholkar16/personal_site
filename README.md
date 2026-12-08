@@ -1,40 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal Portfolio — AWS DevSecOps CI/CD
 
-## 🏗️ DevSecOps Architecture
+A personal portfolio built with Next.js and TypeScript, backed by a DevSecOps pipeline that automates security checks, static application builds, and AWS infrastructure provisioning.
+
+## Architecture
 
 ![DevSecOps Architecture](./docs/arc.png)
 
+The pipeline runs on a Jenkins agent labeled `dev`, builds a static website using Docker, and uses Terraform to provision AWS infrastructure and publish the generated files. Amazon S3 is configured as a private origin for CloudFront, with Origin Access Control (OAC) and HTTPS redirection.
+
+## Technology Stack
+
+| Layer | Technologies |
+| --- | --- |
+| Frontend | Next.js, React, TypeScript, Tailwind CSS |
+| CI/CD | Jenkins, Git, GitHub |
+| Build | Docker multi-stage builds, Buildx |
+| Security | Gitleaks, SonarQube, Trivy |
+| Infrastructure as Code | Terraform |
+| Cloud | Amazon S3, CloudFront, AWS IAM |
+
+## CI/CD Pipeline
+
+| Stage | Purpose |
+| --- | --- |
+| Clone Repository | Checkout the main branch |
+| Parallel Security Scans | Detect secrets with Gitleaks, analyze code with SonarQube, and scan filesystem vulnerabilities with Trivy |
+| SonarQube Quality Gate | Wait for quality gate results and abort on failure |
+| Docker Build | Export static assets to `out/` and build a scannable builder image |
+| Trivy Image Scan | Fail the pipeline on critical image vulnerabilities |
+| Verify Build | Confirm that `out/index.html` exists |
+| Terraform Init | Initialize Terraform with the configured remote backend |
+| Terraform Plan | Generate and save the infrastructure execution plan |
+| Terraform Apply | Apply the saved plan and manage S3 objects |
+| Post-build Actions | Archive scan reports, send email notifications, and clean build caches |
+
+Filesystem vulnerability scanning fails on HIGH and CRITICAL findings. Image scanning fails on CRITICAL findings. The SonarQube quality gate has a ten-minute timeout.
+
+## AWS Infrastructure
+
+Terraform configuration in `infra/` defines:
+
+- An S3 bucket with all four public-access block settings enabled.
+- CloudFront distribution with HTTPS redirection and `index.html` as the default root object.
+- Origin Access Control using SigV4 request signing.
+- An S3 bucket policy that allows CloudFront to read objects from the configured distribution.
+- S3 objects created from the static build output with content types assigned according to file extensions.
+
+These resources describe the intended deployment architecture; successful provisioning depends on AWS permissions, account eligibility, and pipeline execution.
+
 ## Getting Started
 
-First, run the development server:
+### Local Development
+
+Prerequisites: Node.js, npm and Git.
 
 ```bash
+git clone https://github.com/rahulholkar16/personal_site.git
+cd personal_site
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build Static Assets
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+With Docker and Buildx installed:
 
-## Learn More
+```bash
+docker buildx build --target export --output type=local,dest=./out .
+```
 
-To learn more about Next.js, take a look at the following resources:
+The multi-stage Dockerfile installs dependencies, builds the Next.js application, and exports the generated static assets without shipping the Node.js runtime.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Jenkins Setup
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Configure a Jenkins agent with the label `dev` and install Git, Docker with Buildx, Terraform, Gitleaks, and Trivy. Configure the SonarQube integration, scanner tool named `sonar-scanner`, quality gate webhook, and email notifications.
 
-## Deploy on Vercel
+Required Jenkins credentials:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Credential ID | Type | Purpose |
+| --- | --- | --- |
+| `terraform-backend-config` | Secret file | Terraform backend configuration |
+| `bucket_name` | Secret text | Target S3 bucket name |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Configure AWS authentication through an appropriate IAM role with the permissions required by Terraform. Do not commit AWS credentials or backend secrets to source control.
+
+### Infrastructure Deployment
+
+The Jenkins pipeline runs Terraform init, plan, and apply from the `infra/` directory after the build and security checks. The current pipeline automatically applies its saved plan; review infrastructure changes and AWS costs before triggering it.
+
+## Security Reports
+
+Jenkins archives the following JSON reports as build artifacts when available:
+
+- `gitleaks-report.json`
+- `trivy-report.json`
+- `trivy-image-report.json`
+
+## Project Structure
+
+```text
+personal_site/
+├── docs/
+│   └── arc.png
+├── infra/             # Terraform configuration
+├── Dockerfile         # Multi-stage static build
+├── Jenkinsfile        # DevSecOps pipeline
+├── package.json       # Application dependencies
+└── README.md
+```
+
+## Author
+
+**Rahul Pal** — B.Tech CSE student exploring Cloud Engineering, DevOps and DevSecOps through hands-on projects.
+
+[GitHub](https://github.com/rahulholkar16) · [LinkedIn](https://www.linkedin.com/in/rahulpal01/)
