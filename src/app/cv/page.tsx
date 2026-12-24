@@ -15,7 +15,7 @@ import meImg from "@/../public/me.jpeg";
 export const metadata: Metadata = {
     title: `CV — ${SITE.name}`,
     description:
-        "Curriculum vitae for Rahul Pal — Full Stack Developer / AI Agent Developer based in Noida, India.",
+        "Curriculum vitae for Rahul Pal — DevOps & Cloud Engineer with full-stack development experience, based in Noida, India.",
     alternates: { canonical: `${SITE.url}/cv` },
     openGraph: {
         type: "profile",
@@ -72,7 +72,7 @@ export default function CvPage() {
                     </h1>
                     <p className="text-lg text-(--color-text-secondary) mb-2">
                         <span className="display-italic">
-                            Full Stack Developer / AI Agent Developer
+                            DevOps & Cloud Engineer / Full Stack Developer
                         </span>
                     </p>
                     <p className="font-mono text-xs text-(--color-text-muted) mb-4">
