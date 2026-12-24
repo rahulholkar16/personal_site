@@ -3,6 +3,33 @@ import { SectionLabel } from "@/components/section-label";
 import { CV_SKILLS } from "@/lib/constants";
 
 const TECH_ICONS: Record<string, string> = {
+    "AWS EC2": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+    "S3": "https://api.iconify.design/logos/aws-s3.svg",
+    "IAM": "https://api.iconify.design/logos/aws-iam.svg",
+    "VPC": "https://api.iconify.design/logos/aws-vpc.svg",
+    "Lambda": "https://api.iconify.design/logos/aws-lambda.svg",
+    "CloudWatch": "https://api.iconify.design/logos/aws-cloudwatch.svg",
+    "EventBridge": "https://api.iconify.design/logos/aws-eventbridge.svg",
+    "Jenkins": "https://cdn.simpleicons.org/jenkins",
+    "Kubernetes": "https://cdn.simpleicons.org/kubernetes",
+    "GitHub Actions": "https://cdn.simpleicons.org/githubactions",
+    "Terraform": "https://cdn.simpleicons.org/terraform",
+    "Ansible": "https://cdn.simpleicons.org/ansible/000000/ffffff",
+    "Linux": "https://cdn.simpleicons.org/linux",
+    "Bash": "https://cdn.simpleicons.org/gnubash/000000/ffffff",
+    "SSH": "https://api.iconify.design/lucide/terminal.svg?color=%23888888",
+    "TCP/IP": "https://api.iconify.design/lucide/network.svg?color=%23888888",
+    "Security Groups": "https://api.iconify.design/lucide/shield-check.svg?color=%23888888",
+    "SonarQube": "https://cdn.simpleicons.org/sonarqube",
+    "Trivy": "https://cdn.simpleicons.org/trivy",
+    "Gitleaks": "https://api.iconify.design/lucide/shield-alert.svg?color=%23888888",
+    "CloudWatch Logs": "https://api.iconify.design/logos/aws-cloudwatch.svg",
+    "HTML": "https://cdn.simpleicons.org/html5",
+    "CSS": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+    "MySQL": "https://cdn.simpleicons.org/mysql",
+    "Data Structures & Algorithms (DSA)": "https://api.iconify.design/lucide/workflow.svg?color=%23888888",
+    "Object-Oriented Programming (OOP)": "https://api.iconify.design/lucide/boxes.svg?color=%23888888",
+    "Computer Networks": "https://api.iconify.design/lucide/network.svg?color=%23888888",
     TypeScript: "https://cdn.simpleicons.org/typescript",
     JavaScript: "https://cdn.simpleicons.org/javascript",
     Java: "https://cdn.simpleicons.org/openjdk",
@@ -68,9 +95,7 @@ export function TechStackSection() {
                                                 className="h-3.5 w-3.5"
                                             />
                                         ) : (
-                                            <span className="text-[10px] text-(--color-accent)">
-                                                •
-                                            </span>
+                                            <svg viewBox="0 0 24 24" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={1.8} aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-14-4 16" /></svg>
                                         )}
                                     </span>
                                     <span>{item}</span>
