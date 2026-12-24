@@ -17,20 +17,15 @@ export function HeroSection() {
 
                     <h1 className="fade-up delay-2 display text-5xl sm:text-6xl md:text-6xl lg:text-7xl leading-[0.95] tracking-tight mb-6">
                         <span className="display-italic text-(--color-text-secondary)">
-                            Full Stack AI
+                            DevOps & Cloud
                         </span>
                         <br />
-                        Developer
+                        Engineer
                         <span className="text-(--color-accent)">.</span>
                     </h1>
 
                     <p className="fade-up delay-3 text-base sm:text-lg text-(--color-text-secondary) leading-relaxed max-w-md mb-6">
-                        I build products people actually use — and I care about
-                        every part of that experience.{" "}
-                        <span className="display-italic text-(--color-text)">
-                            Self-taught, endlessly curious,
-                        </span>{" "}
-                        and always building something on the side.
+                        I work with AWS, Linux, Docker, Kubernetes, Terraform, and CI/CD pipelines. I also build full-stack apps and AI tools — and use those projects to practice deployment and troubleshooting.
                     </p>
 
                     <div className="fade-up delay-4 flex items-center gap-3 mb-8">
@@ -39,7 +34,7 @@ export function HeroSection() {
                             <span className="relative inline-flex h-2 w-2 rounded-full bg-(--color-green-dot)" />
                         </span>
                         <span className="font-mono text-[11px] tracking-wider uppercase text-(--color-text-muted)">
-                            Open to interesting conversations
+                            Open to DevOps & Cloud opportunities
                         </span>
                     </div>
 

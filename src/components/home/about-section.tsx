@@ -9,16 +9,15 @@ export function AboutSection() {
             <SectionLabel number="01">About</SectionLabel>
             <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-8 md:gap-14">
                 <p className="display text-2xl sm:text-3xl leading-tight text-(--color-text)">
-                    Self-taught.{" "}
+                    Hands-on.{" "}
                     <span className="display-italic text-(--color-text-secondary)">
-                        Product-minded.
+                        Cloud-focused.
                     </span>{" "}
                     Building since 2023.
                 </p>
                 <div className="space-y-5 text-(--color-text-secondary) leading-relaxed max-w-prose">
                     <p>
-                        I&apos;m Rahul Pal — a Computer Science student and Full
-                        Stack Developer based in Noida, India, pursuing my B.Tech
+                        I&apos;m Rahul Pal — a Computer Science student based in Noida, India, pursuing my B.Tech
                         at{" "}
                         <a
                             href="https://aimtnoida.in/"
@@ -38,19 +37,14 @@ export function AboutSection() {
                         coding platforms, and agentic AI tools — all from scratch.
                     </p>
                     <p>
-                        Today I reach for{" "}
+                        Lately, I&apos;ve been spending more time with{" "}
                         <span className="display-italic text-(--color-text)">
-                            Next.js, React, TypeScript, Tailwind, FastAPI, and
-                            Postgres
+                            AWS, Linux, Terraform, Docker, Kubernetes, and Jenkins
                         </span>{" "}
-                        when I build. I love the entire stack — from designing
-                        schemas to crafting responsive UIs that feel great to use.
+                        . I built CloudGuard to practice AWS monitoring and remediation, and used Terraform to set up cross-region VPC peering. I still enjoy working with Next.js, FastAPI, and PostgreSQL.
                     </p>
                     <p>
-                        Outside of class, I lead hackathon teams, contribute to
-                        open source, and present technical projects to academic
-                        panels. I&apos;m always building something — whether
-                        it&apos;s an{" "}
+                        Outside of class, I practice CI/CD using Jenkins, Docker, and security tools on this portfolio repository. I also work on apps like an{" "}
                         <a
                             href="https://repo-mind-rose.vercel.app/dashboard"
                             target="_blank"

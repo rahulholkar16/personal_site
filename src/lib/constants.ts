@@ -1,8 +1,8 @@
 export const SITE = {
   name: "rahulpal.dev",
-  title: "Rahul Pal — Full Stack Developer / AI Agent Developer",
+  title: "Rahul Pal — DevOps & Cloud Engineer | Full Stack Developer",
   description:
-    "Full Stack Developer and AI Agent Developer building web applications and AI-powered systems with Next.js, React, Node.js, Python, LangChain, and LangGraph.",
+    "DevOps and Cloud Engineer working with AWS, Linux, Docker, Kubernetes, Terraform and Jenkins. Also building full-stack applications and AI systems.",
   url: "https://rahulpal.dev",
   email: "dev.rahul.code@gmail.com",
   cv: "/cv",
@@ -47,6 +47,43 @@ export type Project = {
 }
 
 export const PROJECTS: Project[] = [
+  {
+    name: "CloudGuard — AWS Monitoring & Remediation",
+    description: "Built a Python and Boto3 Lambda tool to check EC2, EBS, S3 and security groups. EventBridge runs the checks, DynamoDB tracks findings, and MONITOR / DRY_RUN / AUTO_REMEDIATE modes control what the tool can change.",
+    bullets: [
+      "Checks AWS resources using Lambda and Boto3, and stores incidents in DynamoDB.",
+      "Used Terraform to provision the AWS services and Jenkins for validation, security scans and deployment.",
+    ],
+    url: "https://github.com/rahulholkar16/CloudGuard",
+    sourceUrl: "https://github.com/rahulholkar16/CloudGuard",
+    tech: ["AWS Lambda", "Python", "Boto3", "Terraform", "CloudWatch", "DynamoDB", "Jenkins"],
+    status: "2026",
+  },
+  {
+    name: "Portfolio CI/CD — Jenkins & AWS",
+    description: "Set up a Jenkins pipeline for this Next.js portfolio. It runs Gitleaks, SonarQube and Trivy checks, builds the site with Docker, and uses Terraform for AWS infrastructure changes.",
+    bullets: [
+      "Configured Jenkins stages for security scanning, Docker builds and build verification.",
+      "Added Terraform init, plan and apply stages, with credentials loaded from Jenkins.",
+    ],
+    url: "https://github.com/rahulholkar16/personal_site",
+    sourceUrl: "https://github.com/rahulholkar16/personal_site",
+    tech: ["Jenkins", "Docker", "Terraform", "AWS", "SonarQube", "Trivy", "Gitleaks"],
+    status: "2026",
+  },
+  {
+    name: "Cross-Region VPC Peering",
+    description: "Created AWS VPC infrastructure in two regions with Terraform, including subnets, route tables, security groups and a peering connection. Tested connectivity between instances using private IP addresses.",
+    bullets: [
+      "Provisioned networking resources across two AWS regions with Terraform.",
+      "Configured VPC peering routes and tested private network connectivity.",
+    ],
+    url: "https://github.com/rahulholkar16/VPC_PEERING",
+    sourceUrl: "https://github.com/rahulholkar16/VPC_PEERING",
+    tech: ["AWS VPC", "Terraform", "EC2", "Route Tables", "Security Groups"],
+    status: "2026",
+  },
+
   {
     name: "Repo Mind",
     description:
@@ -139,6 +176,23 @@ export const PROJECTS: Project[] = [
 ]
 
 export const CV_SKILLS = [
+  {
+    label: "Cloud & AWS",
+    items: ["AWS EC2", "S3", "IAM", "VPC", "Lambda", "CloudWatch", "EventBridge"],
+  },
+  {
+    label: "DevOps & CI/CD",
+    items: ["Jenkins", "Docker", "Kubernetes", "GitHub Actions", "Terraform", "Ansible"],
+  },
+  {
+    label: "Linux & Networking",
+    items: ["Linux", "Bash", "Git", "SSH", "TCP/IP", "Security Groups"],
+  },
+  {
+    label: "Security & Monitoring",
+    items: ["SonarQube", "Trivy", "Gitleaks", "CloudWatch Logs"],
+  },
+
   {
     label: "Languages",
     items: ["JavaScript", "TypeScript", "Python", "Java"],
